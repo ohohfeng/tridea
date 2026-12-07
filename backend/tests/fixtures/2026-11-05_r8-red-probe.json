@@ -1,0 +1,15 @@
+{
+ "sampledAt": "2026-11-05T08:55:08.115Z",
+ "root": "http://127.0.0.1:8010",
+ "distBundle": "index-B4unH9Wz.js",
+ "checks": {
+  "distImgTag": 0,
+  "distDataPreviewImg": 0,
+  "distPreviewNotice": false,
+  "sourceHasR4Preview": false,
+  "sourceHasPreviewUrlField": false,
+  "detailApiHasPreview": true,
+  "livePreviewStatus": 200
+ },
+ "verdict": "R8-1..R8-4 frontend wiring is RED now; backend /preview already live."
+}

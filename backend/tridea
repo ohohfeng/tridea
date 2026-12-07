@@ -1,0 +1,47 @@
+#!/bin/sh
+# tridea CLI —— POSIX shell / gitbash 入口，可在**任意 cwd** 下运行。
+#
+# 用法（二选一）：
+#     sh X:/Workspace/tridea/backend/tridea <group> <sub> [--flags] [--json]
+#     export PATH="/x/Workspace/tridea/backend:$PATH" && tridea <group> <sub> ...
+#
+# 解释器选择：优先开发指南建立的 backend/.venv，否则回落 PATH 上的 python。
+# 若 venv 缺席且 PATH 上的 python 没有 httpx，CLI 自己会 fail-loud
+# （`tridea CLI requires httpx: pip install httpx`，退出码 2）—— 不会静默降级。
+#
+# 本脚本不动机器 PATH；其它解释器可直接运行相邻 tridea.py，详见 docs/public/cli.md。
+set -eu
+
+# $0 的目录（不依赖 cwd）。gitbash 与 Linux 下 `dirname` 都在。
+SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ -x "$SELF_DIR/.venv/Scripts/python.exe" ]; then
+    PY="$SELF_DIR/.venv/Scripts/python.exe"      # gitbash 能直接 exec .exe
+elif [ -x "$SELF_DIR/.venv/bin/python" ]; then
+    PY="$SELF_DIR/.venv/bin/python"
+else
+    PY="python"
+fi
+
+# ── 脚本路径硬化（卡 d812e319 / 2026-09-29）──────────────────────────────────
+# 病因（Hermes 实测、Lead 复现）：调用方可能带 MSYS_NO_PATHCONV=1 与
+# MSYS2_ARG_CONV_EXCL='*'（Hermes 的终端默认就带），这两个变量的作用是
+# 「**别替我做路径转换**」⇒ 下面那个 /x/Workspace/... 形态的路径会被**原样**交给
+# Windows 原生 python.exe，而 python 不懂 /e/... ⇒ 当成 C:\e\AI\...
+# ⇒ `can't open file 'C:\\e\\AI\\tridea\\backend\\tridea.py'`（退出码 2）。
+#
+# 硬化 = exec 之前把**脚本参数**转成 Windows 形态：不管调用方禁没禁路径转换，
+# 交给 python 的都是它能懂的形式。用系统自带 cygpath，不引入新依赖。
+#
+# ⚠️ 为什么只转**这个参数**、不转 "$PY"：bash 自己按 POSIX 语义解析 exec 的
+#    **可执行文件**路径（那一步不受 MSYS_NO_PATHCONV 影响，实测毒化环境下
+#    venv 的 python.exe 仍被正确找到）；受影响的只有**作为参数**传下去的路径。
+# ⚠️ 回退是安全的：cygpath 缺席（纯 Linux）或执行失败时**原样保留** ——
+#    那种环境下 python 本来就读得懂 POSIX 路径，退回旧行为即正确。
+# ⚠️ 含空格的路径实测不被拆开（cygpath -w 的输出整体赋给变量，未做词分割）。
+SELF_PY="$SELF_DIR/tridea.py"
+if command -v cygpath >/dev/null 2>&1; then
+    SELF_PY=$(cygpath -w "$SELF_PY" 2>/dev/null || printf '%s' "$SELF_PY")
+fi
+
+exec "$PY" "$SELF_PY" "$@"

@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src"],
+  // ⚠️ **测试文件不参与应用构建**（卡 ca1e750a，2026-10-05 自查发现）：
+  //    `*.test.ts` 要 `vitest` 与 `@types/node` 的类型，而**本仓 frontend 并未声明这两个依赖**
+  //    （`vitest` 只能靠 npx 全局解析）⇒ 若把它们纳入 `tsc --noEmit`，
+  //    **`npm run build` 会直接失败**（实测 TS2307 ×5），即"从干净 checkout 构建不出来"。
+  //    测试由 `npx vitest run` 跑（自带转译，不需要 tsc 类型），职责分离。
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

@@ -1,0 +1,10 @@
+{
+ "sampledAt": "2026-11-06T09:51:18.482Z",
+ "checks": {
+  "mainHasEvent": false,
+  "workerHasEvent": false,
+  "mainWarnings": 1,
+  "workerWarnings": 1
+ },
+ "verdict": "R25 RED: both failure paths emit human-only warnings, no machine-readable event."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "tridea-widget",
+  "private": true,
+  "version": "0.1.0",
+  "description": "tridea 桌面挂件（T-50 1:1 复刻实装 · W1 骨架）",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^43.3.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.3.5"
+  }
+}

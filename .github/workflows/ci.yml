@@ -1,0 +1,97 @@
+name: Source checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # official v4 ref verified 2026-12-06
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # official v5 ref verified 2026-12-06
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - run: python tools/release_scan.py --root .
+  application:
+    needs: publication
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TRIDEA_BACKGROUND_TASKS: '0'
+      TRIDEA_FILE_EXECUTOR: '0'
+      TRIDEA_ISSUE_INDEX_REFRESH: '0'
+      TRIDEA_REQ_DERIVATION_SYNC: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # official v4 ref verified 2026-12-06
+        with:
+          node-version: '22'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - name: Frontend typecheck and build
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+      - name: Backend tests in an isolated runtime
+        working-directory: backend
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP ('tridea-tests-' + [guid]::NewGuid().ToString('N'))
+          $directories = @('home', 'local', 'roaming', 'derived', 'generated', 'issues', 'scan', 'archive', 'pending-delete', 'staging', 'pytest')
+          New-Item -ItemType Directory -Path $root | Out-Null
+          foreach ($name in $directories) {
+            New-Item -ItemType Directory -Path (Join-Path $root $name) | Out-Null
+          }
+          # Keep tool/OS essentials; tests receive no existing app configuration or credentials.
+          $keep = @('PATH', 'SystemRoot', 'WINDIR', 'COMSPEC', 'PATHEXT', 'RUNNER_TEMP', 'RUNNER_OS', 'RUNNER_ARCH', 'CI', 'GITHUB_ACTIONS', 'GITHUB_WORKSPACE', 'LANG', 'LC_ALL', 'LD_LIBRARY_PATH', 'TZ')
+          foreach ($item in @(Get-ChildItem Env:)) {
+            if ($item.Name -notin $keep) { Remove-Item ('Env:' + $item.Name) }
+          }
+          $isolated = @{
+            TEMP = $root
+            TMP = $root
+            TMPDIR = $root
+            HOME = (Join-Path $root 'home')
+            USERPROFILE = (Join-Path $root 'home')
+            LOCALAPPDATA = (Join-Path $root 'local')
+            APPDATA = (Join-Path $root 'roaming')
+            TRIDEA_DB_PATH = (Join-Path $root 'session.db')
+            TRIDEA_REQ_STORE_DIR = (Join-Path $root 'derived')
+            DOCS_OUTPUT_DIR = (Join-Path $root 'generated')
+            TRIDEA_ISSUE_INDEX = (Join-Path $root 'issues/index.json')
+            TRIDEA_ISSUE_INDEX_MD = (Join-Path $root 'issues/index.md')
+            TRIDEA_ISSUE_INDEX_LOG = (Join-Path $root 'issues/index.log')
+            TRIDEA_SCAN_ROOT = (Join-Path $root 'scan')
+            TRIDEA_FILE_SCAN_BASE = (Join-Path $root 'scan')
+            TRIDEA_ARCHIVE_ROOT = (Join-Path $root 'archive')
+            TRIDEA_PENDING_DELETE_DIR = (Join-Path $root 'pending-delete')
+            TRIDEA_STAGING_TEST_ROOT = (Join-Path $root 'staging')
+            STAGING_TEST_ROOT = (Join-Path $root 'staging')
+            TRIDEA_BACKGROUND_TASKS = '0'
+            TRIDEA_FILE_EXECUTOR = '0'
+            TRIDEA_ISSUE_INDEX_REFRESH = '0'
+            TRIDEA_REQ_DERIVATION_SYNC = '0'
+            PYTHONDONTWRITEBYTECODE = '1'
+            PYTHONNOUSERSITE = '1'
+            PYTHONIOENCODING = 'utf-8'
+          }
+          foreach ($item in $isolated.GetEnumerator()) {
+            Set-Item ('Env:' + $item.Key) $item.Value
+          }
+          python -m pytest --basetemp (Join-Path $root 'pytest') -p no:cacheprovider
+          exit $LASTEXITCODE

@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ⚠️ body 背景必须跟随 V4 主题（米白 #F7F4F2），不能再套旧 v4 深色。
+ *
+ * 历史坑 1（2026-09-10 上午 · 「今日页右侧一条黑边」）：
+ *   旧代码 body 用 @apply bg-gray-950（#030712 近黑），而 html 又设了
+ *   scrollbar-gutter:stable —— 浏览器在右侧预留约 15px 滚动条沟槽，
+ *   这块沟槽露出的是 body 的黑底，于是页面右侧出现一条黑边。
+ *   → 已修：body 底色改由 V4 主题变量驱动（与 .v4shell 一致）。
+ *
+ * 历史坑 2（2026-09-10 下午 · 「黑边变成了纯色边，顶部背景条的问题？」）：
+ *   黑边没了但仍有色差边，根因是「稳定滚动条槽 + 容器高度差」两个因素叠加：
+ *   a) scrollbar-gutter:stable 永远预留 ~15px 沟槽，html 底被强制暴露；
+ *   b) 侧栏是 `h-screen`，高度 = 视口高，而主区内容更矮（今日页 < 视口），
+ *      于是 .v4shell 根容器高度 = 视口高，但下拉到文档底部时，
+ *      html 底（--bg 实色）与 .v4shell 底（.content 是渐变色）出现色差 →
+ *      看起来是「右侧一条纯色竖边 + 底部一条纯色横条」。
+ *   → 修法：既然 .v4shell 自身就是满高容器（100vh / min-height:100vh），
+ *      它不再依赖 body 兜底，沟槽没必要留着，直接删掉 scrollbar-gutter。
+ *      同时让 html/body 的底色与 --bg 完全一致，双保险不露缝。
+ *   注意（P5-3 更新）：--bg 已收口为 :root[data-theme] 单一事实源（见下方变量组），
+ *      html/body 与 .v4shell 内容区取同一份变量，旧的双写已删除。
+ */
+
+/* ── 主题变量单一事实源（P5-3 收口，原 V4Shell.THEME_VARS 双写在此合并）──────
+ * 三组 22 变量 × 3 主题 + --danger-soft（P5-3 收编 6 处逐字 rgba）。
+ * macaron 组同时落在无属性的 :root 上：首帧/未挂载时 html 尚无 data-theme 也保底。 */
+:root {
+  --bg:#F7F4F2; --bg2:#FFFDFC; --surface:#FFFFFF; --surface2:#FBF8F6;
+  --surface-overlay:#FFFFFF;
+  --text:#3A3540; --muted:#6F6578; --border:#ECE5E3; --border2:#E0D6D4;
+  --shadow:0 1px 2px rgba(58,53,64,.04), 0 8px 24px rgba(58,53,64,.06);
+  --shadow-lg:0 12px 40px rgba(58,53,64,.12);
+  --accent:#E79BB0; --accent-soft:#FBE7EC;
+  --accent-ink:#963D5A; --action-bg:#963D5A; --action-text:#FFFFFF;
+  --ok-ink:#256047; --warn-ink:#89501D; --danger-ink:#A13E2D;
+  --focus-ring:#963D5A; --control-border:#8B7E87;
+  --pink:#F7C5CC; --mint:#B5EAD7; --lemon:#FFF1B5; --sky:#A0C4E2; --taro:#D5C6E0;
+  --ok:#7FC5A5; --warn:#F0B67F; --danger:#E8907C;
+  --danger-soft:rgba(232,144,124,.13);
+  --radius:16px; --radius-sm:10px;
+}
+
+:root[data-theme='dark'] {
+  --bg:#0F1116; --bg2:#141821; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.03);
+  /* 卡 df09faef：浮层（弹窗/面板）的底 **必须不透明**。
+   * `--surface` 在深色下是 rgba(255,255,255,.045) —— 它给卡片用没问题（卡片下面就是 --bg），
+   * 但弹窗压在**卡片正文**上时，alpha 0.045 等于 96% 透明：底层文字直接读穿上来。
+   * 浮层需避免透出下层正文，否则会影响文本可读性。
+   * 取 #171A21：与「--bg 上浮一档的卡片呈现色」（solid over bg ≈ #171A20）同色系，
+   * 但**是实色** ⇒ 不再随底层滚动内容抖。对照度：正文 #E7E9EE on #171A21 ≈ 13.5:1。 */
+  --surface-overlay:#171A21;
+  --text:#E7E9EE; --muted:#98A0B0; --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.14);
+  --shadow:0 8px 24px rgba(0,0,0,.35); --shadow-lg:0 20px 50px rgba(0,0,0,.5);
+  --accent:#E79BB0; --accent-soft:rgba(231,155,176,.16);
+  --accent-ink:#F1B2C5; --action-bg:#E79BB0; --action-text:#301C26;
+  --ok-ink:#91D8B9; --warn-ink:#EFC28B; --danger-ink:#F3AB9F;
+  --focus-ring:#F1B2C5; --control-border:#778294;
+  --pink:#E79BB0; --mint:#79C6A6; --lemon:#D9C77A; --sky:#7FA9CE; --taro:#A992C4;
+  --ok:#79C6A6; --warn:#D9A46A; --danger:#DE8577;
+  --danger-soft:rgba(232,144,124,.13);
+  --radius:16px; --radius-sm:10px;
+}
+
+:root[data-theme='plain'] {
+  --bg:#FFFFFF; --bg2:#FAFAFA; --surface:#FFFFFF; --surface2:#FAFAFA;
+  --surface-overlay:#FFFFFF;
+  --text:#111827; --muted:#6B7280; --border:#E5E7EB; --border2:#D1D5DB;
+  --shadow:0 1px 3px rgba(0,0,0,.06); --shadow-lg:0 12px 32px rgba(0,0,0,.12);
+  --accent:#2563EB; --accent-soft:#EFF6FF;
+  --accent-ink:#1D4ED8; --action-bg:#2563EB; --action-text:#FFFFFF;
+  --ok-ink:#047857; --warn-ink:#92400E; --danger-ink:#B91C1C;
+  --focus-ring:#1D4ED8; --control-border:#6B7280;
+  --pink:#E5E7EB; --mint:#D1FAE5; --lemon:#FEF3C7; --sky:#DBEAFE; --taro:#EDE9FE;
+  --ok:#059669; --warn:#D97706; --danger:#DC2626;
+  --danger-soft:rgba(232,144,124,.13);
+  --radius:16px; --radius-sm:10px;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: var(--bg, #F7F4F2);
+    color: var(--text, #3A3540);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 满高铺底：避免 min-h-screen 在内容不足时留出 html 底色带 */
+  body {
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+/*
+ * 旧 v4 深色主题的组件类（.note-card / .glass-panel / .gradient-text）已全部删除（2026-09-10）：
+ * 它们依赖 bg-gray-900/gray-800 等深色底，套在 V4 米白壳里是隐形的。
+ * 卡片语言统一由 V4Shell 的 .card / .chip / .tag 公共类提供，此处不再保留任何组件类。
+ *
+ * 同样删除的还有旧的 :root { --color-bg/--color-surface/--color-border } 死变量块
+ * （全项目零引用，只会误导后来者以为深色是主题来源）。主题变量现收口于本文件顶部
+ * 的 :root / :root[data-theme] 三段（P5-3），新增样式一律用变量、禁硬编码主题色。
+ */
+
+/* 闪卡高亮（原型意图：从项目卡跳任务板/建议页后，把目标卡片闪一下定位）。
+   注意原型 interactions.js 给卡片加了 .flash 类但 views.css 里只定义了 .col.flash，
+   卡片那一层其实没有样式生效（原型的死类）—— 这里补一个真实可见的实现。 */
+@keyframes v4Flash {
+  0%, 55% { box-shadow: 0 0 0 3px var(--accent); border-color: var(--accent); }
+  100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+}
+.flash { animation: v4Flash 1.7s ease-out 1; }
+
+
+/* Role inks retain the three palettes while keeping text and focus readable. */
+.v4shell { font-size:14px; }
+.v4shell :is(button,a,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--focus-ring); outline-offset:3px;
+}
+.v4shell .inp:focus-visible { outline:2px solid var(--focus-ring); }
+.v4shell :is(button,select,input) { font-family:inherit; }
+.v4shell header { flex-shrink:0; }
+.v4shell .page-heading { overflow:hidden; }
+.v4shell .theme-switcher { white-space:nowrap; }
+.v4shell .theme-switcher button { min-height:32px; font-size:12px; }
+.v4shell :is(.btn,.inp,select) { border-color:var(--control-border); }
+.v4shell .btn.primary { border-color:var(--action-bg); }
+.v4shell .card-title-button {
+  display:block; width:100%; padding:0; border:0; background:transparent;
+  text-align:left; cursor:pointer; min-height:32px; font-size:14px; line-height:1.45;
+}
+.v4shell .card-title-button.line-clamp-2 { display:-webkit-box; }
+.v4shell .task-check { min-width:32px; min-height:32px; }
+.v4shell .rail-button {
+  display:block; width:100%; text-align:left; color:inherit; background:transparent;
+  border:0; border-radius:4px; min-height:32px; font:inherit;
+}
+.v4shell .rail-button:disabled { cursor:default; }
+.v4shell .tasks-toolbar { display:flex; flex-direction:column; gap:10px; margin:14px 0 18px; }
+.v4shell .tasks-actions { display:flex; align-items:center; gap:8px; }
+.v4shell .tasks-actions .view-switch { margin-left:auto; display:flex; flex-shrink:0; }
+.v4shell .tasks-actions .view-switch button { min-height:32px; white-space:nowrap; font-size:12px; }
+.v4shell .tasks-filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.v4shell .tasks-filters > button { min-height:32px; white-space:nowrap; font-size:12px; }
+.v4shell .review-details { font-size:13px; color:var(--muted); }
+.v4shell .review-details summary { cursor:pointer; width:max-content; min-height:32px; display:flex; align-items:center; gap:6px; }
+.v4shell .review-details summary::before { content:'▸'; }
+.v4shell .review-details[open] summary::before { content:'▾'; }
+.v4shell .review-details > span { display:block; line-height:1.65; }
+
+.v4shell .task-card :is(input,select) { min-height:32px; max-width:100%; font-size:12px; }
+.v4shell .tasks-actions > button { min-height:32px; font-size:12px; }

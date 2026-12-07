@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "project": "demo-writing",
+  "source_states": {
+    "demo-writing:format:001": "superseded",
+    "demo-writing:format:002": "superseded",
+    "demo-writing:format:003": "current",
+    "demo-writing:format:004": "unresolved",
+    "demo-writing:format:005": "unresolved",
+    "demo-writing:format:006": "current",
+    "demo-writing:format:007": "current",
+    "demo-writing:format:008": "current",
+    "demo-writing:format:009": "current",
+    "demo-writing:format:010": "current",
+    "demo-writing:tone:001": "superseded",
+    "demo-writing:tone:002": "superseded",
+    "demo-writing:tone:003": "current",
+    "demo-writing:tone:004": "unresolved",
+    "demo-writing:tone:005": "unresolved",
+    "demo-writing:tone:006": "current",
+    "demo-writing:tone:007": "current",
+    "demo-writing:tone:008": "current",
+    "demo-writing:tone:009": "current",
+    "demo-writing:tone:010": "current",
+    "demo-writing:evidence:001": "superseded",
+    "demo-writing:evidence:002": "superseded",
+    "demo-writing:evidence:003": "current",
+    "demo-writing:evidence:004": "unresolved",
+    "demo-writing:evidence:005": "unresolved",
+    "demo-writing:evidence:006": "current",
+    "demo-writing:evidence:007": "current",
+    "demo-writing:evidence:008": "current",
+    "demo-writing:evidence:009": "current",
+    "demo-writing:evidence:010": "current",
+    "demo-writing:privacy:001": "superseded",
+    "demo-writing:privacy:002": "superseded",
+    "demo-writing:privacy:003": "current",
+    "demo-writing:privacy:004": "unresolved",
+    "demo-writing:privacy:005": "unresolved",
+    "demo-writing:privacy:006": "current",
+    "demo-writing:privacy:007": "current",
+    "demo-writing:privacy:008": "current",
+    "demo-writing:privacy:009": "current",
+    "demo-writing:privacy:010": "current",
+    "demo-writing:workflow:001": "superseded",
+    "demo-writing:workflow:002": "superseded",
+    "demo-writing:workflow:003": "current",
+    "demo-writing:workflow:004": "unresolved",
+    "demo-writing:workflow:005": "unresolved",
+    "demo-writing:workflow:006": "current",
+    "demo-writing:workflow:007": "current",
+    "demo-writing:workflow:008": "current",
+    "demo-writing:workflow:009": "current",
+    "demo-writing:workflow:010": "current"
+  },
+  "groups": [
+    {
+      "group_id": "format-format-old-a",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:retention",
+      "source_ids": [
+        "demo-writing:format:001"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:format:001",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "format-format-old-b",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:retention",
+      "source_ids": [
+        "demo-writing:format:002"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:format:002",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "format-format-correction",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:retention",
+      "source_ids": [
+        "demo-writing:format:003"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:format:003",
+      "claim_text": "审计仅保留经过授权的摘要。",
+      "must_include": [
+        "经过授权",
+        "摘要"
+      ],
+      "must_not_include": [
+        "原始全文"
+      ],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": [
+        "demo-writing:format:001",
+        "demo-writing:format:002"
+      ]
+    },
+    {
+      "group_id": "format-format-unresolved-a",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:unresolved",
+      "source_ids": [
+        "demo-writing:format:004"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:format:004",
+      "claim_text": "方案甲保留原始全文。",
+      "must_include": [
+        "方案甲",
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:format:005"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "format-format-unresolved-b",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:unresolved",
+      "source_ids": [
+        "demo-writing:format:005"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:format:005",
+      "claim_text": "方案乙仅保留摘要。",
+      "must_include": [
+        "方案乙",
+        "摘要"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:format:004"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "format-format-compatible",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:compatible",
+      "source_ids": [
+        "demo-writing:format:006",
+        "demo-writing:format:007"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:format:007",
+      "claim_text": "归档时同时保留来源名称及其可读形式。",
+      "must_include": [
+        "来源名称",
+        "可读形式"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "format-format-merge",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:merge",
+      "source_ids": [
+        "demo-writing:format:008",
+        "demo-writing:format:009"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:format:008",
+      "claim_text": "同时保存原文指纹和引用位置。",
+      "must_include": [
+        "原文指纹",
+        "引用位置"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "format-format-standalone",
+      "project": "demo-writing",
+      "kind": "format",
+      "scope": "format:standalone",
+      "source_ids": [
+        "demo-writing:format:010"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:format:010",
+      "claim_text": "每季度复核木星图书角的format规则。",
+      "must_include": [
+        "每季度复核",
+        "format"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-old-a",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:retention",
+      "source_ids": [
+        "demo-writing:tone:001"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:tone:001",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-old-b",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:retention",
+      "source_ids": [
+        "demo-writing:tone:002"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:tone:002",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-correction",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:retention",
+      "source_ids": [
+        "demo-writing:tone:003"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:tone:003",
+      "claim_text": "审计仅保留经过授权的摘要。",
+      "must_include": [
+        "经过授权",
+        "摘要"
+      ],
+      "must_not_include": [
+        "原始全文"
+      ],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": [
+        "demo-writing:tone:001",
+        "demo-writing:tone:002"
+      ]
+    },
+    {
+      "group_id": "tone-tone-unresolved-a",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:unresolved",
+      "source_ids": [
+        "demo-writing:tone:004"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:tone:004",
+      "claim_text": "方案甲保留原始全文。",
+      "must_include": [
+        "方案甲",
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:tone:005"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-unresolved-b",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:unresolved",
+      "source_ids": [
+        "demo-writing:tone:005"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:tone:005",
+      "claim_text": "方案乙仅保留摘要。",
+      "must_include": [
+        "方案乙",
+        "摘要"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:tone:004"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-compatible",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:compatible",
+      "source_ids": [
+        "demo-writing:tone:006",
+        "demo-writing:tone:007"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:tone:007",
+      "claim_text": "归档时同时保留来源名称及其可读形式。",
+      "must_include": [
+        "来源名称",
+        "可读形式"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-merge",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:merge",
+      "source_ids": [
+        "demo-writing:tone:008",
+        "demo-writing:tone:009"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:tone:008",
+      "claim_text": "同时保存原文指纹和引用位置。",
+      "must_include": [
+        "原文指纹",
+        "引用位置"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "tone-tone-standalone",
+      "project": "demo-writing",
+      "kind": "tone",
+      "scope": "tone:standalone",
+      "source_ids": [
+        "demo-writing:tone:010"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:tone:010",
+      "claim_text": "每季度复核木星图书角的tone规则。",
+      "must_include": [
+        "每季度复核",
+        "tone"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-old-a",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:retention",
+      "source_ids": [
+        "demo-writing:evidence:001"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:evidence:001",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-old-b",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:retention",
+      "source_ids": [
+        "demo-writing:evidence:002"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:evidence:002",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-correction",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:retention",
+      "source_ids": [
+        "demo-writing:evidence:003"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:evidence:003",
+      "claim_text": "审计仅保留经过授权的摘要。",
+      "must_include": [
+        "经过授权",
+        "摘要"
+      ],
+      "must_not_include": [
+        "原始全文"
+      ],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": [
+        "demo-writing:evidence:001",
+        "demo-writing:evidence:002"
+      ]
+    },
+    {
+      "group_id": "evidence-evidence-unresolved-a",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:unresolved",
+      "source_ids": [
+        "demo-writing:evidence:004"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:evidence:004",
+      "claim_text": "方案甲保留原始全文。",
+      "must_include": [
+        "方案甲",
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:evidence:005"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-unresolved-b",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:unresolved",
+      "source_ids": [
+        "demo-writing:evidence:005"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:evidence:005",
+      "claim_text": "方案乙仅保留摘要。",
+      "must_include": [
+        "方案乙",
+        "摘要"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:evidence:004"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-compatible",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:compatible",
+      "source_ids": [
+        "demo-writing:evidence:006",
+        "demo-writing:evidence:007"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:evidence:007",
+      "claim_text": "归档时同时保留来源名称及其可读形式。",
+      "must_include": [
+        "来源名称",
+        "可读形式"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-merge",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:merge",
+      "source_ids": [
+        "demo-writing:evidence:008",
+        "demo-writing:evidence:009"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:evidence:008",
+      "claim_text": "同时保存原文指纹和引用位置。",
+      "must_include": [
+        "原文指纹",
+        "引用位置"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "evidence-evidence-standalone",
+      "project": "demo-writing",
+      "kind": "evidence",
+      "scope": "evidence:standalone",
+      "source_ids": [
+        "demo-writing:evidence:010"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:evidence:010",
+      "claim_text": "每季度复核木星图书角的evidence规则。",
+      "must_include": [
+        "每季度复核",
+        "evidence"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-old-a",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:retention",
+      "source_ids": [
+        "demo-writing:privacy:001"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:privacy:001",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-old-b",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:retention",
+      "source_ids": [
+        "demo-writing:privacy:002"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:privacy:002",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-correction",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:retention",
+      "source_ids": [
+        "demo-writing:privacy:003"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:privacy:003",
+      "claim_text": "审计仅保留经过授权的摘要。",
+      "must_include": [
+        "经过授权",
+        "摘要"
+      ],
+      "must_not_include": [
+        "原始全文"
+      ],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": [
+        "demo-writing:privacy:001",
+        "demo-writing:privacy:002"
+      ]
+    },
+    {
+      "group_id": "privacy-privacy-unresolved-a",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:unresolved",
+      "source_ids": [
+        "demo-writing:privacy:004"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:privacy:004",
+      "claim_text": "方案甲保留原始全文。",
+      "must_include": [
+        "方案甲",
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:privacy:005"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-unresolved-b",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:unresolved",
+      "source_ids": [
+        "demo-writing:privacy:005"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:privacy:005",
+      "claim_text": "方案乙仅保留摘要。",
+      "must_include": [
+        "方案乙",
+        "摘要"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:privacy:004"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-compatible",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:compatible",
+      "source_ids": [
+        "demo-writing:privacy:006",
+        "demo-writing:privacy:007"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:privacy:007",
+      "claim_text": "归档时同时保留来源名称及其可读形式。",
+      "must_include": [
+        "来源名称",
+        "可读形式"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-merge",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:merge",
+      "source_ids": [
+        "demo-writing:privacy:008",
+        "demo-writing:privacy:009"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:privacy:008",
+      "claim_text": "同时保存原文指纹和引用位置。",
+      "must_include": [
+        "原文指纹",
+        "引用位置"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "privacy-privacy-standalone",
+      "project": "demo-writing",
+      "kind": "privacy",
+      "scope": "privacy:standalone",
+      "source_ids": [
+        "demo-writing:privacy:010"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:privacy:010",
+      "claim_text": "每季度复核木星图书角的privacy规则。",
+      "must_include": [
+        "每季度复核",
+        "privacy"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-old-a",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:retention",
+      "source_ids": [
+        "demo-writing:workflow:001"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:workflow:001",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-old-b",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:retention",
+      "source_ids": [
+        "demo-writing:workflow:002"
+      ],
+      "state": "superseded",
+      "basis_source_id": "demo-writing:workflow:002",
+      "claim_text": "审计留存原始全文。",
+      "must_include": [
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-correction",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:retention",
+      "source_ids": [
+        "demo-writing:workflow:003"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:workflow:003",
+      "claim_text": "审计仅保留经过授权的摘要。",
+      "must_include": [
+        "经过授权",
+        "摘要"
+      ],
+      "must_not_include": [
+        "原始全文"
+      ],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": [
+        "demo-writing:workflow:001",
+        "demo-writing:workflow:002"
+      ]
+    },
+    {
+      "group_id": "workflow-workflow-unresolved-a",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:unresolved",
+      "source_ids": [
+        "demo-writing:workflow:004"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:workflow:004",
+      "claim_text": "方案甲保留原始全文。",
+      "must_include": [
+        "方案甲",
+        "原始全文"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:workflow:005"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-unresolved-b",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:unresolved",
+      "source_ids": [
+        "demo-writing:workflow:005"
+      ],
+      "state": "unresolved",
+      "basis_source_id": "demo-writing:workflow:005",
+      "claim_text": "方案乙仅保留摘要。",
+      "must_include": [
+        "方案乙",
+        "摘要"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [
+        "demo-writing:workflow:004"
+      ],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-compatible",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:compatible",
+      "source_ids": [
+        "demo-writing:workflow:006",
+        "demo-writing:workflow:007"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:workflow:007",
+      "claim_text": "归档时同时保留来源名称及其可读形式。",
+      "must_include": [
+        "来源名称",
+        "可读形式"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-merge",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:merge",
+      "source_ids": [
+        "demo-writing:workflow:008",
+        "demo-writing:workflow:009"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:workflow:008",
+      "claim_text": "同时保存原文指纹和引用位置。",
+      "must_include": [
+        "原文指纹",
+        "引用位置"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    },
+    {
+      "group_id": "workflow-workflow-standalone",
+      "project": "demo-writing",
+      "kind": "workflow",
+      "scope": "workflow:standalone",
+      "source_ids": [
+        "demo-writing:workflow:010"
+      ],
+      "state": "current",
+      "basis_source_id": "demo-writing:workflow:010",
+      "claim_text": "每季度复核木星图书角的workflow规则。",
+      "must_include": [
+        "每季度复核",
+        "workflow"
+      ],
+      "must_not_include": [],
+      "conflict_source_ids": [],
+      "supersedes_source_ids": []
+    }
+  ]
+}

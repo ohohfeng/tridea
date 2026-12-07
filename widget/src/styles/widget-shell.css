@@ -1,0 +1,87 @@
+html, body, #root { background: transparent; }
+html, body { height: 100%; overflow: hidden; margin: 0; }
+
+/* 原型里 .widget 是浮在「假桌面」上的绝对定位面板；挂件窗口里它就是整个窗口。
+   窗口本身随内容自适应高度（renderer 量高 → IPC 报给主进程），外面留 12px 透明边给投影。 */
+.widget {
+  position: static;
+  left: auto;
+  top: auto;
+  filter: none;
+  width: 100%;
+  height: auto;
+  /* 24px = 投影最大外扩（offsetY 6 + blur 16 = 22 ≤ 24）；改这里必须同步 electron/main.cjs 的 PAD */
+  padding: 24px;
+  box-sizing: border-box;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+.w-body {
+  width: 100%;
+  height: auto;
+  /* 上限 = 主进程 EXPANDED 高度 560 − 上下 12px 透明边 = 536（改一处要同步 electron/main.cjs）。
+     没有这条上限，长列表（如 20 条提醒）会把面板撑到几千像素、窗口封顶后内容被裁且滚不动。 */
+  max-height: 536px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+}
+.tab-float { flex: 1; min-height: 0; }
+
+/* 面板投影（2026-09-19 修正 · 实测驱动）：
+   真凶是原型 CSS 的 .w-body{box-shadow: var(--shadow-lg)} —— offset 12 + blur 40 的长尾，
+   实测距面板 50px 外仍有 alpha，24px 透明边永远装不下（老板两次反馈「阴影边缘被硬切」）。
+   窗口壳里必须关掉它，只留两层小投影；实测最外圈 alpha=0、面板下缘外 2/6/12/20px = 21/11/3/0
+   → 完全在 24px 边距内淡出，无硬切。（扫描脚本：%LOCALAPPDATA%\Temp\sshot\shadow_scan2.mjs） */
+.widget .w-body {
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px rgba(58, 53, 64, .06)) drop-shadow(0 2px 8px rgba(58, 53, 64, .15));
+}
+
+/* 无边框窗口拖拽：顶栏整条可拖（含品牌区），控件区排除（否则按钮点不动） */
+.w-head { -webkit-app-region: drag; }
+.w-head .seg,
+.w-head .seg button,
+.w-head .w-acts,
+.w-head .w-acts .w-btn { -webkit-app-region: no-drag; }
+
+/* 「置顶」按钮激活态（原型 .w-btn.pin.on 已有样式，这里只补一个兜底） */
+.w-btn.pin.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-soft); }
+
+/* 收成小条：只留顶栏 */
+html.collapsed .tab-float,
+html.collapsed .w-foot { display: none; }
+
+/* 挂件窗口只有 380px：原型 520px 的快捷框改为占满宽度；.quickmask 默认 display:none，用 .on 打开 */
+.quickmask.on { display: flex; }
+.quickbox { width: 100%; }
+
+/* ===== 老板 2026-09-19 反馈的两条修正（都放在覆盖层，prototype.css 保持原型逐字不动）===== */
+
+/* ① 速记输入框：原型是单行 input → 改成随内容自适应高度的 textarea（最多 8 行，超出内部滚动）。
+   高度由 CapturePane 的 autoGrow 用 px 算（含边框），这里只负责它没法用 JS 定的基础形态。 */
+textarea.cap-input {
+  display: block;
+  resize: none;
+  overflow-y: hidden;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 41px;   /* 1 行：line 19.5 + padding 18 + border 3 */
+}
+
+/* ② 提醒 tab 未读：去掉红点占位（三按钮曾被红点撑成不等宽）→ 改背景色闪烁。
+   原型 .seg .tab-dot 的规则保留（JSX 里已不再渲染该元素），这里兜底不占位。 */
+.seg .tab-dot { display: none; }
+@keyframes segFlash {
+  0%, 100% { background: transparent; color: var(--muted); }
+  50%      { background: rgba(232, 144, 124, .22); color: var(--danger); }
+}
+.seg button.has-new { animation: segFlash 1.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .seg button.has-new { animation: none; background: rgba(232, 144, 124, .22); color: var(--danger); }
+}
+
+/* 品牌徽标改用真实图标（老板 2026-09-20）：原型 .brand .lg 是 CSS 渐变方块 + 文字 T。
+   图标自身是不透明圆角方、角外透明 → 必须去掉原型那层渐变背景，否则透明角会漏出渐变。 */
+.brand img.lg { background: none; display: block; object-fit: contain; }

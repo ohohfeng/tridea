@@ -1,0 +1,31 @@
+{
+ "sampledAt": "2026-11-05T17:20:09.626Z",
+ "status": 200,
+ "keys": [
+  "id",
+  "host_path",
+  "rel_path",
+  "size",
+  "ext",
+  "category",
+  "status",
+  "decision",
+  "has_text",
+  "truncated",
+  "mtime",
+  "first_seen",
+  "last_seen",
+  "content_age_days",
+  "path_age_days",
+  "content_preview",
+  "summary",
+  "snippet",
+  "tree_path",
+  "summary_stale",
+  "has_preview",
+  "preview_url"
+ ],
+ "captionKeyPresent": false,
+ "visionStatusKeyPresent": false,
+ "verdict": "R15-1 RED: detail API does not expose caption metadata."
+}
