@@ -11,6 +11,8 @@ jobs:
   publication:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # official v4 ref verified 2026-12-06
         with:
